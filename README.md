@@ -40,3 +40,33 @@ API: http://51.250.47.35:8000/ (`/menu`, `/shops`, `/health`, `/docs`)
 
 ## После сдачи
 Остановить или удалить ВМ, освободить статический IP (платный и при остановленной ВМ).
+
+## Скриншоты
+
+![01_vm_overview.jpg](screenshots/01_vm_overview.jpg)
+
+![02_app1_nginx.jpg](screenshots/02_app1_nginx.jpg)
+
+![03_app2_fastapi_docs.jpg](screenshots/03_app2_fastapi_docs.jpg)
+
+![04_security_group_rules.jpg](screenshots/04_security_group_rules.jpg)
+
+![05_site_new_design.jpg](screenshots/05_site_new_design.jpg)
+
+![06_site_editorial_design.jpg](screenshots/06_site_editorial_design.jpg)
+
+![07_vm_list.jpg](screenshots/07_vm_list.jpg)
+
+![08_vpc_networks.jpg](screenshots/08_vpc_networks.jpg)
+
+![09_vpc_subnets.jpg](screenshots/09_vpc_subnets.jpg)
+
+![10_security_groups_list.jpg](screenshots/10_security_groups_list.jpg)
+
+![11_vm_network_disks.jpg](screenshots/11_vm_network_disks.jpg)
+
+![12_vm_disks.jpg](screenshots/12_vm_disks.jpg)
+
+![13_folder_dashboard.jpg](screenshots/13_folder_dashboard.jpg)
+
+![14_cloud_quotas.jpg](screenshots/14_cloud_quotas.jpg)
