@@ -1,0 +1,337 @@
+{
+  "cafes": [
+    {
+      "id": 1,
+      "name": "КофеТочка Центр",
+      "address": "Москва, ул. Тверская, 15",
+      "phone": "+7 (495) 123-45-67",
+      "hours": "08:00 - 22:00",
+      "latitude": 55.7649,
+      "longitude": 37.5789
+    },
+    {
+      "id": 2,
+      "name": "КофеТочка Парк",
+      "address": "Москва, ул. Ленина, 42",
+      "phone": "+7 (495) 234-56-78",
+      "hours": "09:00 - 21:00",
+      "latitude": 55.7511,
+      "longitude": 37.6240
+    },
+    {
+      "id": 3,
+      "name": "КофеТочка Метро",
+      "address": "Санкт-Петербург, Невский пр., 101",
+      "phone": "+7 (812) 345-67-89",
+      "hours": "08:00 - 23:00",
+      "latitude": 59.9311,
+      "longitude": 30.3609
+    },
+    {
+      "id": 4,
+      "name": "КофеТочка Юг",
+      "address": "Екатеринбург, ул. Малышева, 33",
+      "phone": "+7 (343) 456-78-90",
+      "hours": "08:30 - 20:30",
+      "latitude": 56.8389,
+      "longitude": 60.6057
+    },
+    {
+      "id": 5,
+      "name": "КофеТочка Вокзал",
+      "address": "Новосибирск, ул. Красный пр., 55",
+      "phone": "+7 (383) 567-89-01",
+      "hours": "07:00 - 22:00",
+      "latitude": 55.0415,
+      "longitude": 82.9346
+    },
+    {
+      "id": 6,
+      "name": "КофеТочка Портал",
+      "address": "Казань, ул. Баумана, 28",
+      "phone": "+7 (843) 678-90-12",
+      "hours": "09:00 - 21:00",
+      "latitude": 55.1878,
+      "longitude": 48.7472
+    }
+  ],
+  "menu": [
+    {
+      "id": 1,
+      "name": "Эспрессо",
+      "category": "coffee",
+      "price": 120,
+      "description": "Классический эспрессо 30 мл",
+      "available": true
+    },
+    {
+      "id": 2,
+      "name": "Капучино",
+      "category": "coffee",
+      "price": 180,
+      "description": "Эспрессо с молочной пеной 250 мл",
+      "available": true
+    },
+    {
+      "id": 3,
+      "name": "Латте",
+      "category": "coffee",
+      "price": 200,
+      "description": "Эспрессо с молоком и молочной пеной 350 мл",
+      "available": true
+    },
+    {
+      "id": 4,
+      "name": "Американо",
+      "category": "coffee",
+      "price": 150,
+      "description": "Эспрессо с горячей водой 300 мл",
+      "available": true
+    },
+    {
+      "id": 5,
+      "name": "Макиато",
+      "category": "coffee",
+      "price": 160,
+      "description": "Эспрессо с молочной пеной 60 мл",
+      "available": true
+    },
+    {
+      "id": 6,
+      "name": "Флет Уайт",
+      "category": "coffee",
+      "price": 190,
+      "description": "Эспрессо с молоком и тонкой пеной 300 мл",
+      "available": true
+    },
+    {
+      "id": 7,
+      "name": "Капсула",
+      "category": "coffee",
+      "price": 170,
+      "description": "Концентрированный кофе с добавками 150 мл",
+      "available": true
+    },
+    {
+      "id": 8,
+      "name": "Фраппучино",
+      "category": "coffee",
+      "price": 220,
+      "description": "Холодный кофейный напиток со сливками 400 мл",
+      "available": true
+    },
+    {
+      "id": 9,
+      "name": "Горячий шоколад",
+      "category": "hot_drinks",
+      "price": 160,
+      "description": "Нежный горячий шоколад 300 мл",
+      "available": true
+    },
+    {
+      "id": 10,
+      "name": "Чай чёрный",
+      "category": "hot_drinks",
+      "price": 100,
+      "description": "Классический чёрный чай 250 мл",
+      "available": true
+    },
+    {
+      "id": 11,
+      "name": "Чай зелёный",
+      "category": "hot_drinks",
+      "price": 110,
+      "description": "Свежий зелёный чай 250 мл",
+      "available": true
+    },
+    {
+      "id": 12,
+      "name": "Апельсиновый фреш",
+      "category": "juice",
+      "price": 250,
+      "description": "Свежевыжатый апельсиновый сок 200 мл",
+      "available": true
+    },
+    {
+      "id": 13,
+      "name": "Яблочный фреш",
+      "category": "juice",
+      "price": 240,
+      "description": "Свежевыжатый яблочный сок 200 мл",
+      "available": true
+    },
+    {
+      "id": 14,
+      "name": "Смузи \"Ягода\"",
+      "category": "juice",
+      "price": 280,
+      "description": "Смузи из лесных ягод и йогурта 300 мл",
+      "available": true
+    },
+    {
+      "id": 15,
+      "name": "Круассан",
+      "category": "pastry",
+      "price": 140,
+      "description": "Слоистый французский круассан",
+      "available": true
+    },
+    {
+      "id": 16,
+      "name": "Булочка с шоколадом",
+      "category": "pastry",
+      "price": 130,
+      "description": "Мягкая булочка с кусочками чёрного шоколада",
+      "available": true
+    },
+    {
+      "id": 17,
+      "name": "Капкейк ванильный",
+      "category": "pastry",
+      "price": 160,
+      "description": "Нежный капкейк с ванильным кремом",
+      "available": true
+    },
+    {
+      "id": 18,
+      "name": "Печенье овсяное",
+      "category": "pastry",
+      "price": 90,
+      "description": "Хрустящее овсяное печенье 2 шт",
+      "available": true
+    },
+    {
+      "id": 19,
+      "name": "Сэндвич с беконом",
+      "category": "food",
+      "price": 320,
+      "description": "Сэндвич с беконом, помидором и салатом",
+      "available": true
+    },
+    {
+      "id": 20,
+      "name": "Овощной сэндвич",
+      "category": "food",
+      "price": 280,
+      "description": "Сэндвич с овощами и сливочным сыром",
+      "available": true
+    }
+  ],
+  "orders": [
+    {
+      "id": 1,
+      "cafe_id": 1,
+      "customer_name": "Иван Петров",
+      "customer_phone": "+7 (999) 111-22-33",
+      "items": [
+        {
+          "menu_id": 2,
+          "quantity": 2,
+          "price": 180
+        },
+        {
+          "menu_id": 15,
+          "quantity": 1,
+          "price": 140
+        }
+      ],
+      "total": 500,
+      "status": "completed",
+      "created_at": "2026-12-08T10:30:00Z",
+      "loyalty_points_earned": 50
+    },
+    {
+      "id": 2,
+      "cafe_id": 2,
+      "customer_name": "Мария Сидорова",
+      "customer_phone": "+7 (999) 222-33-44",
+      "items": [
+        {
+          "menu_id": 3,
+          "quantity": 1,
+          "price": 200
+        },
+        {
+          "menu_id": 16,
+          "quantity": 2,
+          "price": 130
+        }
+      ],
+      "total": 460,
+      "status": "completed",
+      "created_at": "2026-12-08T14:15:00Z",
+      "loyalty_points_earned": 46
+    },
+    {
+      "id": 3,
+      "cafe_id": 3,
+      "customer_name": "Алексей Иванов",
+      "customer_phone": "+7 (999) 333-44-55",
+      "items": [
+        {
+          "menu_id": 1,
+          "quantity": 1,
+          "price": 120
+        }
+      ],
+      "total": 120,
+      "status": "pending",
+      "created_at": "2026-12-09T08:45:00Z",
+      "loyalty_points_earned": 12
+    }
+  ],
+  "loyalty_program": {
+    "name": "КофеТочка Плюс",
+    "description": "Программа лояльности для постоянных клиентов",
+    "tiers": [
+      {
+        "id": 1,
+        "name": "Новичок",
+        "min_points": 0,
+        "discount_percent": 0,
+        "benefits": ["Сбор бонусов при каждой покупке"]
+      },
+      {
+        "id": 2,
+        "name": "Постоянный",
+        "min_points": 500,
+        "discount_percent": 5,
+        "benefits": ["5% скидка на все напитки", "Бесплатный круассан при покупке кофе"]
+      },
+      {
+        "id": 3,
+        "name": "VIP",
+        "min_points": 2000,
+        "discount_percent": 10,
+        "benefits": ["10% скидка на все позиции", "Бесплатный напиток 1 раз в неделю", "Приоритет заказа"]
+      }
+    ],
+    "points_ratio": 0.1
+  },
+  "suppliers": [
+    {
+      "id": 1,
+      "name": "ООО \"Кофеёнка\"",
+      "phone": "+7 (495) 999-88-77",
+      "email": "supply@kofeenka.ru",
+      "product_category": "coffee_beans",
+      "delivery_days": 3
+    },
+    {
+      "id": 2,
+      "name": "ЗАО \"Молочный край\"",
+      "phone": "+7 (495) 888-77-66",
+      "email": "milk@molochnyray.ru",
+      "product_category": "dairy",
+      "delivery_days": 1
+    },
+    {
+      "id": 3,
+      "name": "ИП \"Хлебобулочная База\"",
+      "phone": "+7 (495) 777-66-55",
+      "email": "bread@khlebo.ru",
+      "product_category": "pastry",
+      "delivery_days": 2
+    }
+  ]
+}
