@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КофеТочка</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: #f5f1ed;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #f5f1ed;
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .logo a {
+            color: #c85a3a;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        nav a {
+            color: #333;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border 0.3s;
+        }
+
+        nav a:hover {
+            border-bottom: 1px solid #333;
+        }
+
+        main {
+            padding: 3rem 0;
+        }
+
+        .hero {
+            margin-bottom: 4rem;
+            padding: 2rem 0;
+        }
+
+        .hero-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            max-width: 600px;
+        }
+
+        .hero p {
+            font-size: 0.9rem;
+            color: #666;
+            max-width: 500px;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Georgia', serif;
+        }
+
+        .btn-dark {
+            background: #333;
+            color: white;
+        }
+
+        .btn-dark:hover {
+            background: #555;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #333;
+            border: 1px solid #333;
+        }
+
+        .btn-outline:hover {
+            background: #333;
+            color: white;
+        }
+
+        .hero-image {
+            background: linear-gradient(135deg, #c85a3a 0%, #a84a30 100%);
+            height: 300px;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 300;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 4rem;
+            padding: 2rem;
+            background: white;
+            border: 1px solid #eee;
+        }
+
+        .stat {
+            text-align: left;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #c85a3a;
+            margin-bottom: 0.5rem;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        section {
+            margin-bottom: 4rem;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            font-weight: 400;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .menu-item {
+            background: white;
+            padding: 1.5rem;
+            border: 1px solid #eee;
+            transition: all 0.3s;
+        }
+
+        .menu-item:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .menu-item h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .menu-item .category {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #c85a3a;
+            margin-bottom: 0.8rem;
+            display: block;
+        }
+
+        .menu-item p {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .menu-item .price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #c85a3a;
+        }
+
+        .cafes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .cafe-card {
+            background: white;
+            border: 1px solid #eee;
+            transition: all 0.3s;
+        }
+
+        .cafe-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .cafe-header {
+            background: #f5f1ed;
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cafe-header h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .cafe-body {
+            padding: 1.5rem;
+        }
+
+        .cafe-info {
+            margin-bottom: 1.2rem;
+        }
+
+        .cafe-info strong {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #c85a3a;
+            margin-bottom: 0.4rem;
+        }
+
+        .cafe-info p {
+            color: #666;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .cafe-info a {
+            color: #c85a3a;
+            text-decoration: none;
+        }
+
+        .loyalty-section {
+            background: white;
+            padding: 2.5rem;
+            border: 1px solid #eee;
+        }
+
+        .tier-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .tier-card {
+            background: #f5f1ed;
+            padding: 1.5rem;
+            border: 1px solid #eee;
+            text-align: center;
+        }
+
+        .tier-card h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            color: #333;
+        }
+
+        .tier-card .points {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #666;
+            margin-bottom: 0.8rem;
+        }
+
+        .tier-card .discount {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #c85a3a;
+            margin: 1rem 0;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .tier-card ul {
+            list-style: none;
+            margin-top: 1.2rem;
+            font-size: 0.8rem;
+            text-align: left;
+        }
+
+        .tier-card li {
+            padding: 0.4rem 0;
+            color: #666;
+            border-bottom: 1px solid #eee;
+        }
+
+        .tier-card li:last-child {
+            border-bottom: none;
+        }
+
+        footer {
+            background: #f5f1ed;
+            border-top: 1px solid #ddd;
+            padding: 2rem;
+            text-align: center;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #666;
+            margin-top: 3rem;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #999;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            nav {
+                gap: 1rem;
+                font-size: 0.65rem;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .menu-grid,
+            .cafes-grid,
+            .tier-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo"><a href="#home">КофеТочка</a></div>
+        <nav>
+            <a href="#menu">Меню</a>
+            <a href="#cafes">Адреса</a>
+            <a href="#loyalty">Программа</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <div class="hero-label">Кофейня в 2026 году</div>
+            <h1>Кофе, где тебя не торопят</h1>
+            <p>Сеть минималистичных кофеен, где каждый может провести время в спокойствии. Щедро вдохнуть запах свежемолотого кофе и просто помечтать.</p>
+            <div class="cta-buttons">
+                <button class="btn btn-dark">Смотреть меню</button>
+                <button class="btn btn-outline">Где нас найти</button>
+            </div>
+            <div class="hero-image">Кофе</div>
+        </section>
+
+        <section>
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">кофеен в России</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">20</div>
+                    <div class="stat-label">позиций в меню</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">уровня лояльности</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">8–22</div>
+                    <div class="stat-label">открыты ежедневно</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="menu">
+            <h2>Меню</h2>
+            <div id="menuContainer" class="menu-grid">
+                <div class="loading">Загрузка меню...</div>
+            </div>
+        </section>
+
+        <section id="cafes">
+            <h2>Наши адреса</h2>
+            <div id="cafesContainer" class="cafes-grid">
+                <div class="loading">Загрузка адресов...</div>
+            </div>
+        </section>
+
+        <section id="loyalty">
+            <div class="loyalty-section">
+                <h2>Программа лояльности КофеТочка Плюс</h2>
+                <div id="loyaltyContainer">
+                    <div class="loading">Загрузка информации...</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 КофеТочка | Россия</p>
+    </footer>
+
+    <script>
+        async function loadData() {
+            try {
+                const response = await fetch('/api/health');
+                if (!response.ok) throw new Error('API недоступен');
+
+                const menuRes = await fetch('/api/menu');
+                if (menuRes.ok) {
+                    const menu = await menuRes.json();
+                    renderMenu(menu);
+                }
+
+                const cafesRes = await fetch('/api/shops');
+                if (cafesRes.ok) {
+                    const cafes = await cafesRes.json();
+                    renderCafes(cafes);
+                }
+
+                const loyaltyData = {
+                    tiers: [
+                        {
+                            name: "Новичок",
+                            min_points: 0,
+                            discount_percent: 0,
+                            benefits: ["Сбор бонусов при каждой покупке"]
+                        },
+                        {
+                            name: "Постоянный",
+                            min_points: 500,
+                            discount_percent: 5,
+                            benefits: ["5% скидка на напитки", "Круассан в подарок"]
+                        },
+                        {
+                            name: "VIP",
+                            min_points: 2000,
+                            discount_percent: 10,
+                            benefits: ["10% скидка на всё", "Напиток еженедельно", "Приоритет заказа"]
+                        }
+                    ]
+                };
+                renderLoyalty(loyaltyData);
+            } catch (error) {
+                console.error('Ошибка загрузки:', error);
+            }
+        }
+
+        function renderMenu(items) {
+            const container = document.getElementById('menuContainer');
+            container.innerHTML = items.map(item => `
+                <div class="menu-item">
+                    <span class="category">${getCategoryName(item.category)}</span>
+                    <h3>${item.name}</h3>
+                    <p>${item.description}</p>
+                    <div class="price">${item.price}₽</div>
+                </div>
+            `).join('');
+        }
+
+        function renderCafes(cafes) {
+            const container = document.getElementById('cafesContainer');
+            container.innerHTML = cafes.map(cafe => `
+                <div class="cafe-card">
+                    <div class="cafe-header">
+                        <h3>${cafe.name}</h3>
+                    </div>
+                    <div class="cafe-body">
+                        <div class="cafe-info">
+                            <strong>Адрес</strong>
+                            <p>${cafe.address}</p>
+                        </div>
+                        <div class="cafe-info">
+                            <strong>Телефон</strong>
+                            <p><a href="tel:${cafe.phone}">${cafe.phone}</a></p>
+                        </div>
+                        <div class="cafe-info">
+                            <strong>Часы</strong>
+                            <p>${cafe.hours}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderLoyalty(loyalty) {
+            const container = document.getElementById('loyaltyContainer');
+            const html = `
+                <div class="tier-grid">
+                    ${loyalty.tiers.map(tier => `
+                        <div class="tier-card">
+                            <h4>${tier.name}</h4>
+                            <div class="points">От ${tier.min_points} баллов</div>
+                            <div class="discount">${tier.discount_percent}%</div>
+                            <ul>
+                                ${tier.benefits.map(b => `<li>• ${b}</li>`).join('')}
+                            </ul>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            container.innerHTML = html;
+        }
+
+        function getCategoryName(category) {
+            const names = {
+                'coffee': 'Кофе',
+                'hot_drinks': 'Напитки',
+                'juice': 'Соки',
+                'pastry': 'Выпечка',
+                'food': 'Еда'
+            };
+            return names[category] || category;
+        }
+
+        document.addEventListener('DOMContentLoaded', loadData);
+    </script>
+</body>
+</html>
