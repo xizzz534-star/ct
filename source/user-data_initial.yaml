@@ -1,0 +1,58 @@
+#cloud-config
+users:
+  - name: coffee
+    groups: sudo
+    shell: /bin/bash
+    sudo: ['ALL=(ALL) NOPASSWD:ALL']
+    ssh-authorized-keys:
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICtHb8LLTu+LSJ0Q3PxXL4LtN7dXHrmIIUlH7B765ftK coffee-admin
+
+package_update: true
+packages:
+  - nginx
+  - python3-venv
+  - python3-pip
+
+write_files:
+  - path: /var/www/html/index.html
+    content: |
+      <!doctype html>
+      <html lang="ru"><head><meta charset="utf-8"><title>КофеТочка</title></head>
+      <body style="font-family:sans-serif;text-align:center;margin-top:10%">
+      <h1>☕ КофеТочка</h1>
+      <p>Сеть из 6 кофеен. Приложение 1: Nginx (статическая страница).</p>
+      </body></html>
+  - path: /opt/coffee-api/main.py
+    content: |
+      from fastapi import FastAPI
+      app = FastAPI(title="КофеТочка API")
+
+      @app.get("/")
+      def root():
+          return {"service": "КофеТочка API", "shops": 6}
+
+      @app.get("/menu")
+      def menu():
+          return [
+              {"name": "Эспрессо", "price": 150},
+              {"name": "Капучино", "price": 220},
+              {"name": "Латте", "price": 250},
+          ]
+  - path: /etc/systemd/system/coffee-api.service
+    content: |
+      [Unit]
+      Description=KofeTochka FastAPI
+      After=network.target
+      [Service]
+      WorkingDirectory=/opt/coffee-api
+      ExecStart=/opt/coffee-api/venv/bin/uvicorn main:app --host 0.0.0.0 --port 8000
+      Restart=always
+      [Install]
+      WantedBy=multi-user.target
+
+runcmd:
+  - python3 -m venv /opt/coffee-api/venv
+  - /opt/coffee-api/venv/bin/pip install fastapi uvicorn
+  - systemctl daemon-reload
+  - systemctl enable --now coffee-api
+  - systemctl enable --now nginx

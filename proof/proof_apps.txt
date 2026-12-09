@@ -1,0 +1,16 @@
+== nginx ==
+active
+== coffee-api ==
+active
+== ports ==
+LISTEN 0      511          0.0.0.0:80        0.0.0.0:*          
+LISTEN 0      4096         0.0.0.0:22        0.0.0.0:*          
+LISTEN 0      2048         0.0.0.0:8000      0.0.0.0:*          
+LISTEN 0      511             [::]:80           [::]:*          
+LISTEN 0      4096            [::]:22           [::]:*          
+== curl ==
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>КофеТочка</title></head>
+<body style="font-family:sans-serif;text-align:center;margin-top:10%">
+<h1>☕ КофеТочка</h1>
+[{"name":"Эспрессо","price":150},{"name":"Капучино","price":220},{"name":"Латте","price":250}]

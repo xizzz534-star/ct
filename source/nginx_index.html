@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>КофеТочка — кофейни, где не торопят</title>
+<meta name="description" content="КофеТочка — шесть кофеен. Своя обжарка, короткое меню, никакой спешки.">
+<style>
+:root{
+  --paper:#f3ede2; --paper2:#ebe3d4; --ink:#1c1915; --mute:#6f675b;
+  --red:#b8391f; --line:#1c1915;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+
+/* верхняя строка */
+.top{border-bottom:1px solid var(--line);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:48px}
+.top nav a{margin-left:28px;text-decoration:none}
+.top nav a:hover{color:var(--red)}
+.mark{font-family:var(--serif);font-size:20px;letter-spacing:0;text-transform:none;font-weight:700}
+.mark i{color:var(--red);font-style:normal}
+
+/* первый экран */
+.hero{border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1.35fr 1fr;min-height:560px}
+.hero-l{padding:72px 48px 56px 0;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between}
+.kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:700}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(46px,7.4vw,104px);line-height:.95;letter-spacing:-.025em;margin:22px 0 28px}
+h1 em{font-style:italic;font-weight:400}
+.lead{max-width:470px;color:var(--mute);font-size:19px}
+.cta{margin-top:36px;display:flex;gap:26px;align-items:center;font-size:15px}
+.cta a.b{background:var(--ink);color:var(--paper);padding:15px 26px;text-decoration:none;letter-spacing:.04em;transition:background .2s}
+.cta a.b:hover{background:var(--red)}
+.cta a.l{border-bottom:1px solid var(--ink);text-decoration:none;padding-bottom:2px}
+.hero-r{background:var(--red);position:relative;overflow:hidden;color:var(--paper)}
+.hero-r svg{position:absolute;inset:0;width:100%;height:100%}
+.hero-r .cap{position:absolute;left:28px;bottom:24px;right:28px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;display:flex;justify-content:space-between}
+
+/* полоса с цифрами */
+.facts{border-bottom:1px solid var(--line)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.fact{padding:30px 28px;border-right:1px solid var(--line)}
+.fact:first-child{padding-left:0}
+.fact:last-child{border-right:0}
+.fact b{font-family:var(--serif);font-size:54px;line-height:1;display:block;font-weight:400}
+.fact span{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+
+/* секции */
+section{padding:92px 0 0}
+.sec-h{display:grid;grid-template-columns:1fr 2fr;gap:32px;border-top:2px solid var(--ink);padding-top:18px;margin-bottom:46px}
+.sec-h .n{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:700}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.6vw,58px);line-height:1;letter-spacing:-.02em}
+h2 em{font-style:italic}
+.sec-h p{grid-column:2;color:var(--mute);max-width:520px;margin-top:-16px}
+
+/* меню-прайс */
+.cats{display:flex;gap:0;margin-bottom:8px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.cat{background:none;border:0;font:inherit;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:14px 22px 14px 0;margin-right:22px;cursor:pointer;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-1px}
+.cat:hover{color:var(--ink)}
+.cat.on{color:var(--ink);border-bottom-color:var(--red)}
+.menu{columns:2;column-gap:72px}
+.row{break-inside:avoid;padding:20px 0;border-bottom:1px solid rgba(28,25,21,.18)}
+.row .l{display:flex;align-items:baseline;gap:10px}
+.row h3{font-family:var(--serif);font-weight:400;font-size:25px;letter-spacing:-.01em}
+.row .dots{flex:1;border-bottom:2px dotted rgba(28,25,21,.35);transform:translateY(-5px)}
+.row .p{font-family:var(--serif);font-size:25px;font-variant-numeric:lining-nums}
+.row p{color:var(--mute);font-size:15px;margin-top:2px;max-width:420px}
+.state{color:var(--mute);padding:26px 0}
+
+/* кофейни */
+.shops{border-top:1px solid var(--line)}
+.shop{display:grid;grid-template-columns:70px 1.2fr 1.4fr 160px;gap:20px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line);transition:background .2s,padding .2s}
+.shop:hover{background:var(--paper2);padding-left:14px;padding-right:14px}
+.shop .i{font-family:var(--serif);font-size:30px;color:var(--red)}
+.shop h3{font-family:var(--serif);font-weight:400;font-size:26px}
+.shop .a{color:var(--mute)}
+.shop .h{text-align:right;font-size:15px;font-variant-numeric:tabular-nums}
+
+/* система */
+.sys{background:var(--ink);color:var(--paper);margin-top:92px;padding:48px 0}
+.sys .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:28px;align-items:end}
+.sys h4{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1}
+.sys small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.6;margin-bottom:6px}
+.sys .v{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px}
+.sq{display:inline-block;width:9px;height:9px;margin-right:9px;background:#777}
+.sq.ok{background:#7bd88f}.sq.bad{background:var(--red)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--mute);display:flex;justify-content:space-between}
+
+/* появление */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  .hero-l{padding:48px 0;border-right:0}
+  .hero-r{min-height:280px}
+  .facts .wrap{grid-template-columns:1fr 1fr}
+  .fact:nth-child(2){border-right:0}
+  .fact:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .fact:nth-child(3){padding-left:0}
+  .sec-h{grid-template-columns:1fr}.sec-h p{grid-column:1;margin-top:0}
+  .menu{columns:1}
+  .shop{grid-template-columns:44px 1fr;row-gap:2px}
+  .shop .a,.shop .h{grid-column:2;text-align:left}
+  .sys .wrap{grid-template-columns:1fr 1fr}
+  .top nav a:nth-child(3){display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <a class="mark" href="#">Кофе<i>Точка</i></a>
+  <nav><a href="#menu">Меню</a><a href="#shops">Адреса</a><a href="#sys">Система</a></nav>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <div class="hero-l">
+    <div>
+      <div class="kicker">Кофейни с 2019 года</div>
+      <h1>Кофе, где<br>тебя <em>не торопят</em></h1>
+      <p class="lead">Своя обжарка раз в неделю, короткое меню и шесть мест, куда хочется зайти не за заказом, а просто посидеть.</p>
+    </div>
+    <div class="cta"><a class="b" href="#menu">Смотреть меню</a><a class="l" href="#shops">Где мы находимся</a></div>
+  </div>
+  <div class="hero-r" aria-hidden="true">
+    <svg viewBox="0 0 400 560" preserveAspectRatio="xMidYMid slice">
+      <g fill="none" stroke="#f3ede2" stroke-width="2">
+        <circle cx="200" cy="300" r="150"/>
+        <circle cx="200" cy="300" r="118"/>
+        <circle cx="200" cy="300" r="86" stroke-width="3"/>
+        <path d="M340 250 q70 0 70 55 q0 55 -70 55" stroke-width="14"/>
+      </g>
+      <path d="M200 215 q-30 40 0 85 q30 45 0 85" stroke="#f3ede2" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <g stroke="#f3ede2" stroke-width="4" fill="none" stroke-linecap="round">
+        <path class="st" d="M150 130 q-18 -26 0 -52 q18 -26 0 -52"/>
+        <path class="st" d="M200 140 q-18 -26 0 -52 q18 -26 0 -52"/>
+        <path class="st" d="M250 130 q-18 -26 0 -52 q18 -26 0 -52"/>
+      </g>
+    </svg>
+    <div class="cap"><span>Рецепт №1</span><span>Эспрессо · 30 мл</span></div>
+  </div>
+</div></header>
+
+<div class="facts"><div class="wrap">
+  <div class="fact"><b data-to="6">0</b><span>кофеен в городе</span></div>
+  <div class="fact"><b id="nItems" data-to="0">0</b><span>позиций в меню</span></div>
+  <div class="fact"><b data-to="7">0</b><span>дней — свежесть зерна</span></div>
+  <div class="fact"><b>8—22</b><span>открыты ежедневно</span></div>
+</div></div>
+
+<main class="wrap">
+  <section id="menu" class="rv">
+    <div class="sec-h"><div class="n">01 — Меню</div><h2>Коротко и <em>без лишнего</em></h2><p>Меню подгружается из нашего API в реальном времени: поменяли цену на сервере — на сайте она уже новая.</p></div>
+    <div class="cats" id="cats"></div>
+    <div class="menu" id="menu-list"><div class="state">Загружаем меню…</div></div>
+  </section>
+
+  <section id="shops" class="rv">
+    <div class="sec-h"><div class="n">02 — Адреса</div><h2>Шесть <em>точек</em></h2></div>
+    <div class="shops" id="shops-list"><div class="state">Загружаем адреса…</div></div>
+  </section>
+</main>
+
+<div class="sys rv" id="sys"><div class="wrap">
+  <h4>Как это работает</h4>
+  <div><small>Статус API</small><div class="v"><span class="sq" id="sq"></span><span id="st">проверка…</span></div></div>
+  <div><small>Ответ</small><div class="v" id="ms">—</div></div>
+  <div><small>Сервер</small><div class="v" id="host">—</div></div>
+</div></div>
+
+<div class="wrap"><footer><span>© 2026 КофеТочка</span><span>Nginx + FastAPI · Yandex Cloud</span></footer></div>
+
+<script>
+const $=s=>document.querySelector(s);
+let MENU=[],CAT="Всё";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function cats(){
+  const list=["Всё",...new Set(MENU.map(i=>i.category).filter(Boolean))];
+  $("#cats").innerHTML=list.map(c=>`<button class="cat ${c===CAT?"on":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+  document.querySelectorAll(".cat").forEach(b=>b.onclick=()=>{CAT=b.dataset.c;cats();menu();});
+}
+function menu(){
+  const l=MENU.filter(i=>CAT==="Всё"||i.category===CAT);
+  $("#menu-list").innerHTML=l.map(i=>`
+    <div class="row"><div class="l"><h3>${esc(i.name)}</h3><span class="dots"></span><span class="p">${i.price} ₽</span></div>
+    <p>${esc(i.description||"")}</p></div>`).join("")||'<div class="state">Пока пусто</div>';
+}
+function count(){
+  document.querySelectorAll("[data-to]").forEach(el=>{
+    const to=+el.dataset.to;let n=0;const st=Math.max(1,Math.ceil(to/24));
+    const t=setInterval(()=>{n=Math.min(to,n+st);el.textContent=n;if(n>=to)clearInterval(t)},35);
+  });
+}
+async function load(){
+  const t0=performance.now();
+  try{
+    const [m,s]=await Promise.all([fetch("/api/menu").then(r=>r.json()),fetch("/api/shops").then(r=>r.json())]);
+    MENU=m;cats();menu();
+    $("#nItems").dataset.to=m.length;
+    $("#shops-list").innerHTML=s.map((x,i)=>`
+      <div class="shop"><div class="i">${String(i+1).padStart(2,"0")}</div>
+      <h3>${esc(x.name.replace("КофеТочка ",""))}</h3><div class="a">${esc(x.address)}</div><div class="h">${esc(x.hours)}</div></div>`).join("");
+    $("#sq").className="sq ok";$("#st").textContent="работает";
+    $("#ms").textContent=Math.round(performance.now()-t0)+" мс";
+    $("#host").textContent=location.host;
+  }catch(e){
+    $("#sq").className="sq bad";$("#st").textContent="недоступен";
+    $("#menu-list").innerHTML='<div class="state">Не удалось загрузить меню</div>';
+  }
+  count();
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("in")),{threshold:.08});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+load();
+</script>
+</body>
+</html>

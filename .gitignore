@@ -1,0 +1,6 @@
+tmp_shots/
+__pycache__/
+*.pyc
+*.key
+*_key
+.DS_Store
